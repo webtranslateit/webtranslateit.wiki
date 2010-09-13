@@ -4,5 +4,5 @@ h2. Autofetch
 
 Autofetch is a technique to systematically check for an updated language file with Web Translate It for each page requested. This is useful on a staging site for letting the translation team test their translations in context. However this is not recommended on production.
 
-* [[autofetch with Rails 2.3 or newer]]
-* [[autofetch with Rails older than 2.3]]
+* "Autofetch with Rails 2.3 or newer":http://wiki.github.com/AtelierConvivialite/webtranslateit/autofetch-with-rails-23-or-newer
+* "autofetch with Rails older than 2.3":http://wiki.github.com/AtelierConvivialite/webtranslateit/autofetchwithrailsolderthan23
