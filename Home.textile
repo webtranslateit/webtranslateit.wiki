@@ -9,8 +9,6 @@ Autofetch is a technique to systematically check for an updated language file wi
 
 h2. Configuration File
 
-We assume you have a `config/translation.yml` in the project you want to sync with Web Translate It.
-
 Here’s an example file:
 
 <pre># The Project API Token from Web Translate It
