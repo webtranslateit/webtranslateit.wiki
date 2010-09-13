@@ -1,0 +1,16 @@
+If you use Rails 2.3 or newer, you should use the rack middleware. If this is not an option for you, you can also [[do otherwise|autofetch+with+Rails+older+than+2.3]].
+
+* Before anything, you need to have a rack middleware set up to assign the value of the current locale to @I18n.locale@.
+  This is very much specific to your app, this is left as an exercise to the reader. You can inspire yourself from Ryan Tomakyo’s "locale.rb":http://github.com/rack/rack-contrib/blob/master/lib/rack/contrib/locale.rb.
+  You can also find an example of a very simple middleware using the `locale` parameter in "examples/locale.rb":http://github.com/AtelierConvivialite/webtranslateit/blob/master/examples/locale.rb
+
+* The next step is to setup the `autofetch` middleware. Add this line in @config/environments/development.rb@ and any other environments you want to autofetch:
+
+<pre>config.middleware.use "WebTranslateIt::AutoFetch"</pre>
+
+* Restart your application, load a page. You should see this in the logs:
+
+<pre>Looking for fr_FR translations...
+Done. Response code: 200</pre>
+
+That’s it!
