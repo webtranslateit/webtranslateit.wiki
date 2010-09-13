@@ -6,3 +6,28 @@ Autofetch is a technique to systematically check for an updated language file wi
 
 * "Autofetch with Rails 2.3 or newer":http://wiki.github.com/AtelierConvivialite/webtranslateit/autofetch-with-rails-23-or-newer
 * "Autofetch with Rails older than 2.3":http://wiki.github.com/AtelierConvivialite/webtranslateit/autofetchwithrailsolderthan23
+
+h2. Configuration File
+
+We assume you have a `config/translation.yml` in the project you want to sync with Web Translate It.
+
+Here’s an example file:
+
+<pre># The Project API Token from Web Translate It
+api_key: SEKRET
+
+# The locales not to sync with Web Translate It.
+# Pass an array of string, or an array of symbols, a string or a symbol.
+# eg. [:en, :fr] or just 'en'
+ignore_locales: :en
+
+# A list of files to translate
+# You can name your language files as you want, as long as the locale name match the
+# locale name you set in Web Translate It, and that the different language files names are
+# differenciated by their locale name.
+# For example, if you set to translate a project in en_US in WTI, you should use the locale en_US in your app
+#
+# wti_id is the file id from Web Translate It.
+files:
+  wti_id: config/locales/file1_[locale].yml
+  wti_id: config/locales/file2_[locale].yml</pre>
