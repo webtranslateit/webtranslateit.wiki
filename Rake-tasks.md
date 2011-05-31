@@ -11,8 +11,10 @@ namespace :trans do
     WebTranslateIt::Util.welcome_message
     puts "Fetching file for locale #{args.locale}..."
     configuration = WebTranslateIt::Configuration.new
-    configuration.files.find_all{ |file| file.locale == args.locale }.each do |file|
-      puts file.file_path + ": " + file.fetch
+    WebTranslateIt::Util.http_connection do |http|
+      configuration.files.find_all{ |file| file.locale == args.locale }.each do |file|
+        puts file.file_path + ": " + file.fetch(http)
+      end
     end
   end
   
@@ -24,9 +26,11 @@ namespace :trans do
       locales = configuration.target_locales
       configuration.ignore_locales.each{ |locale_to_ignore| locales.delete(locale_to_ignore) }
       puts "Fetching all files for all locales..."
-      locales.each do |locale|
-        configuration.files.find_all{ |file| file.locale == locale }.each do |file|
-          puts file.file_path + " " + file.fetch
+      WebTranslateIt::Util.http_connection do |http|
+        locales.each do |locale|
+          configuration.files.find_all{ |file| file.locale == locale }.each do |file|
+            puts file.file_path + " " + file.fetch(http)
+          end
         end
       end
     end
@@ -37,8 +41,10 @@ namespace :trans do
     WebTranslateIt::Util.welcome_message
     puts "Uploading file for locale #{args.locale}..."
     configuration = WebTranslateIt::Configuration.new
-    configuration.files.find_all{ |file| file.locale == args.locale }.each do |file|
-      puts file.file_path + " " + file.upload
+    WebTranslateIt::Util.http_connection do |http|
+      configuration.files.find_all{ |file| file.locale == args.locale }.each do |file|
+        puts file.file_path + " " + file.upload(http)
+      end
     end
   end
 end
