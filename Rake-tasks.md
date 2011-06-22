@@ -2,7 +2,7 @@ It is usually preferred to use the `wti` executable over `rake` tasks to sync yo
 
 Rake tasks have been removed as of version 1.8.0. Should you want to have rake tasks for your project, put the following in a file in your `lib/tasks` directory:
 
-```
+```ruby
 require 'web_translate_it'
 
 namespace :trans do  
