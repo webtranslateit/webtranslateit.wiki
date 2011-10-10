@@ -1,4 +1,4 @@
-See "Readme":http://github.com/AtelierConvivialite/webtranslateit/blob/master/README.md for general information.
+See [Readme](http://github.com/AtelierConvivialite/webtranslateit/blob/master/README.md) for general information.
 
 ## Autofetch
 
