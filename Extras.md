@@ -35,7 +35,7 @@ WebTranslateIt::Util.http_connection do |connection|
   string.key = "GoodBye"
   string.save
 
-  WebTranslateIt::String.find_all(connection, "secret_api_token", { :key => "GoodBye}).first.delete
+  WebTranslateIt::String.find_all(connection, "secret_api_token", { :key => "GoodBye" }).first.delete
 end
 ```
 
