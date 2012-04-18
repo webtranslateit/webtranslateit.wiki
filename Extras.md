@@ -26,14 +26,14 @@ require 'web_translate_it'
 WebTranslateIt::Util.http_connection do |connection|
   translation_en = WebTranslateIt::Translation.new({ "locale" => "en", "text" => "Hello" })
   translation_fr = WebTranslateIt::Translation.new({ "locale" => "fr", "text" => "Bonjour" })
-  string = WebTranslateIt::String.new('secret_api_token', { "key" => "Greetings", "translations" => [translation1, translation2]})
+  string = WebTranslateIt::String.new('secret_api_token', { "key" => "Greetings", "translations" => [translation_en, translation_fr]})
   string.save(connection)
 
   puts string.id #=> 1234
 
   string = WebTranslateIt::String.find(connection, "secret_api_token", 1234) #=> WebTranslateIt::String object
   string.key = "GoodBye"
-  string.save
+  string.save(connection)
 
   WebTranslateIt::String.find_all(connection, "secret_api_token", { :key => "GoodBye" }).first.delete
 end
