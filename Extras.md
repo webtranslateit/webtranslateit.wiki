@@ -23,19 +23,19 @@ The ruby code is self-documented, but here are a few pointers to get you started
 require 'web_translate_it'
 
 # create a KeepAlive HTTPS connection to WebTranslateIt.com
-WebTranslateIt::Util.http_connection do |connection|
+WebTranslateIt::Util.http_connection('secret_api_key') do
   translation_en = WebTranslateIt::Translation.new({ "locale" => "en", "text" => "Hello" })
   translation_fr = WebTranslateIt::Translation.new({ "locale" => "fr", "text" => "Bonjour" })
-  string = WebTranslateIt::String.new('secret_api_token', { "key" => "Greetings", "translations" => [translation_en, translation_fr]})
-  string.save(connection)
+  string = WebTranslateIt::String.new({ "key" => "Greetings", "translations" => [translation_en, translation_fr]})
+  string.save
 
   puts string.id #=> 1234
 
-  string = WebTranslateIt::String.find(connection, "secret_api_token", 1234) #=> WebTranslateIt::String object
+  string = WebTranslateIt::String.find(1234) #=> WebTranslateIt::String object
   string.key = "GoodBye"
-  string.save(connection)
+  string.save
 
-  WebTranslateIt::String.find_all(connection, "secret_api_token", { :key => "GoodBye" }).first.delete
+  WebTranslateIt::String.find_all({ :key => "GoodBye" }).first.delete
 end
 ```
 
@@ -61,17 +61,17 @@ require 'web_translate_it'
 
 # create a KeepAlive HTTPS connection to WebTranslateIt.com
 WebTranslateIt::Util.http_connection do |connection|
-  translation1 = WebTranslateIt::TermTranslation.new(api_key, { "locale" => "fr", "text" => "Bonjour" })
-  translation2 = WebTranslateIt::TermTranslation.new(api_key, { "locale" => "fr", "text" => "Salut" })
-  term = WebTranslateIt::Term.new(api_key, { "text" => "Hello", "translations" => [translation1, translation2] })
-  term.save(connection, 'secret_api_token')
+  translation1 = WebTranslateIt::TermTranslation.new({ "locale" => "fr", "text" => "Bonjour" })
+  translation2 = WebTranslateIt::TermTranslation.new({ "locale" => "fr", "text" => "Salut" })
+  term = WebTranslateIt::Term.new({ "text" => "Hello", "translations" => [translation1, translation2] })
+  term.save
 
   term.text = "Good Bye!"
   term.save
 
-  term.translation_for(connection, "fr") #=> Returns an array of TermTranslation for this term in French
+  term.translation_for("fr") #=> Returns an array of TermTranslation for this term in French
   
-  WebTranslateIt::Term.find_all(connection, 'secret_api_token').each do |term|
+  WebTranslateIt::Term.find_all.each do |term|
     term.delete
   end
 end
