@@ -23,7 +23,7 @@ The ruby code is self-documented, but here are a few pointers to get you started
 require 'web_translate_it'
 
 # create a KeepAlive HTTPS connection to WebTranslateIt.com
-WebTranslateIt::Util.http_connection.new('secret_api_key') do
+WebTranslateIt::Connection.new('secret_api_key') do
   translation_en = WebTranslateIt::Translation.new({ "locale" => "en", "text" => "Hello" })
   translation_fr = WebTranslateIt::Translation.new({ "locale" => "fr", "text" => "Bonjour" })
   string = WebTranslateIt::String.new({ "key" => "Greetings", "translations" => [translation_en, translation_fr]})
@@ -60,7 +60,7 @@ The ruby code is self-documented, but here are a few pointers to get you started
 require 'web_translate_it'
 
 # create a KeepAlive HTTPS connection to WebTranslateIt.com
-WebTranslateIt::Util.http_connection.new('secret_api_key') do
+WebTranslateIt::Connection.new('secret_api_key') do
   translation1 = WebTranslateIt::TermTranslation.new({ "locale" => "fr", "text" => "Bonjour" })
   translation2 = WebTranslateIt::TermTranslation.new({ "locale" => "fr", "text" => "Salut" })
   term = WebTranslateIt::Term.new({ "text" => "Hello", "translations" => [translation1, translation2] })
