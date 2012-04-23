@@ -24,9 +24,9 @@ require 'web_translate_it'
 
 # create a KeepAlive HTTPS connection to WebTranslateIt.com
 WebTranslateIt::Connection.new('secret_api_key') do
-  translation_en = WebTranslateIt::Translation.new({ "locale" => "en", "text" => "Hello" })
-  translation_fr = WebTranslateIt::Translation.new({ "locale" => "fr", "text" => "Bonjour" })
-  string = WebTranslateIt::String.new({ "key" => "Greetings", "translations" => [translation_en, translation_fr]})
+  translation_en = WebTranslateIt::Translation.new({ :locale => "en", :text => "Hello" })
+  translation_fr = WebTranslateIt::Translation.new({ :locale => "fr", :text => "Bonjour" })
+  string = WebTranslateIt::String.new({ :key => "Greetings", :translations => [translation_en, translation_fr]})
   string.save
 
   puts string.id #=> 1234
@@ -61,9 +61,9 @@ require 'web_translate_it'
 
 # create a KeepAlive HTTPS connection to WebTranslateIt.com
 WebTranslateIt::Connection.new('secret_api_key') do
-  translation1 = WebTranslateIt::TermTranslation.new({ "locale" => "fr", "text" => "Bonjour" })
-  translation2 = WebTranslateIt::TermTranslation.new({ "locale" => "fr", "text" => "Salut" })
-  term = WebTranslateIt::Term.new({ "text" => "Hello", "translations" => [translation1, translation2] })
+  translation1 = WebTranslateIt::TermTranslation.new({ :locale => "fr", :text => "Bonjour" })
+  translation2 = WebTranslateIt::TermTranslation.new({ :locale => "fr", :text => "Salut" })
+  term = WebTranslateIt::Term.new({ :text => "Hello", :translations => [translation1, translation2] })
   term.save
 
   term.text = "Good Bye!"
