@@ -27,6 +27,9 @@ after_pull:  "touch tmp/restart.txt"      # Command executed after pulling files
 
 before_push: "echo 'some unix command'"   # Command executed before pushing files
 after_push:  "touch tmp/restart.txt"      # Command executed after pushing files
+
+# Silence SSL errors
+# silence_errors: true
 ```
 
 `ignore_locales` can take a string, a symbol, or an array of string or symbol:
