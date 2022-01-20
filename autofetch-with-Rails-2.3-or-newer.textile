@@ -6,11 +6,15 @@ If you use Rails 2.3 or newer, you should use the rack middleware. If this is no
 
 * The next step is to setup the `autofetch` middleware. Add this line in @config/environments/development.rb@ and any other environments you want to autofetch:
 
-<pre>config.middleware.use "WebTranslateIt::AutoFetch"</pre>
+``` ruby
+config.middleware.use "WebTranslateIt::AutoFetch"
+```
 
 * Restart your application, load a page. You should see this in the logs:
 
-<pre>Looking for fr_FR translations...
-Done. Response code: 200</pre>
+``` bash
+Looking for fr_FR translations...
+Done. Response code: 200
+```
 
 That’s it!
