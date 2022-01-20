@@ -2,7 +2,8 @@
 
 * Add the following lines in your @ApplicationController@:
 
-<pre>before_filter :update_locale
+``` ruby
+before_filter :update_locale
 
 def update_locale
   begin
@@ -10,11 +11,14 @@ def update_locale
   rescue Exception => e
     puts "** Web Translate It raised an exception: " + e.message
   end
-end</pre>
+end
+```
 
 * Restart your application for the changes to take effect. You should see something like this in the logs:
 
-<pre>Looking for fr translations...
+``` bash
+Looking for fr translations...
 Done. Response code: 304</pre>
+```
 
 * That’s it!
