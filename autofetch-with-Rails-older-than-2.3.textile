@@ -18,7 +18,7 @@ end
 
 ``` bash
 Looking for fr translations...
-Done. Response code: 304</pre>
+Done. Response code: 304
 ```
 
 * That’s it!
