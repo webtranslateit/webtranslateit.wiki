@@ -1,5 +1,3 @@
-# Extras
-
 As a bonus, the WebTranslateIt rubygem contains ruby libraries to connect to the [WebTranslateIt API](http://docs.webtranslateit.com/api).
 
 ## String and Translation APIs
